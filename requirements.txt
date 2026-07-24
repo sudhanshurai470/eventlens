@@ -1,0 +1,20 @@
+# EventLens — pinned to what's already in the course .venv
+langgraph==1.0.1
+langchain==0.3.23
+langchain-openai==0.3.35
+langchain-core==0.3.86
+openai==1.109.1
+yfinance>=1.5.1          # 0.2.50 is broken on Yahoo's current API — use >=1.5.1
+pandas==2.2.3
+numpy==1.26.4
+scipy==1.16.1
+# tracing (Arize cloud via OTLP) + RAG stretch — already installed:
+arize-phoenix-otel==0.16.1
+openinference-instrumentation-langchain==0.1.51
+opentelemetry-exporter-otlp==1.43.0
+chromadb==1.5.9
+faiss-cpu==1.9.0.post1
+
+# Web UI
+streamlit>=1.40.0
+altair>=5.0.0

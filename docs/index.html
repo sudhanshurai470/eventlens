@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EventLens — Poster</title>
+</head>
+<body>
+<style>
+  :root{
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+    --ground:#e9edf3; --surface:#ffffff; --panel:#f5f8fb;
+    --ink:#141b24; --muted:#556472; --faint:#8593a2; --line:#d6dde6;
+    --accent:#2b4a8b; --accent-ink:#223c72; --accent-soft:#e6ebf5;
+    --good:#2c7a51; --good-soft:#e1f0e8; --warn:#a86e18; --warn-soft:#f5ead6;
+    --teal:#1c757e; --teal-soft:#daeef0;
+    --titlebar:#131a23; --titlebar-ink:#eef2f7; --titlebar-sub:#9fb0c4; --titleaccent:#8ba6ee;
+  }
+  @media (prefers-color-scheme:dark){:root{
+    --ground:#0b1015; --surface:#141b24; --panel:#101821;
+    --ink:#e8eef4; --muted:#9db0c1; --faint:#657586; --line:#26313d;
+    --accent:#89a0dd; --accent-ink:#b3c0ea; --accent-soft:#1a2740;
+    --good:#57b585; --good-soft:#15271e; --warn:#d3a052; --warn-soft:#2a2415;
+    --teal:#4bb4be; --teal-soft:#0f272a;
+    --titlebar:#080d13; --titlebar-ink:#eef2f7; --titlebar-sub:#8496ab; --titleaccent:#96afef;
+  }}
+  :root[data-theme="light"]{
+    --ground:#e9edf3; --surface:#ffffff; --panel:#f5f8fb;
+    --ink:#141b24; --muted:#556472; --faint:#8593a2; --line:#d6dde6;
+    --accent:#2b4a8b; --accent-ink:#223c72; --accent-soft:#e6ebf5;
+    --good:#2c7a51; --good-soft:#e1f0e8; --warn:#a86e18; --warn-soft:#f5ead6;
+    --teal:#1c757e; --teal-soft:#daeef0;
+    --titlebar:#131a23; --titlebar-ink:#eef2f7; --titlebar-sub:#9fb0c4; --titleaccent:#8ba6ee;
+  }
+  :root[data-theme="dark"]{
+    --ground:#0b1015; --surface:#141b24; --panel:#101821;
+    --ink:#e8eef4; --muted:#9db0c1; --faint:#657586; --line:#26313d;
+    --accent:#89a0dd; --accent-ink:#b3c0ea; --accent-soft:#1a2740;
+    --good:#57b585; --good-soft:#15271e; --warn:#d3a052; --warn-soft:#2a2415;
+    --teal:#4bb4be; --teal-soft:#0f272a;
+    --titlebar:#080d13; --titlebar-ink:#eef2f7; --titlebar-sub:#8496ab; --titleaccent:#96afef;
+  }
+
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;line-height:1.5}
+  .poster{max-width:1240px;margin:0 auto;padding:20px 20px 40px}
+
+  /* ---- title bar ---- */
+  .mast{background:var(--titlebar);border-radius:14px;padding:22px 26px;color:var(--titlebar-ink)}
+  .mast h1{margin:0;font-size:38px;font-weight:800;letter-spacing:-.025em;line-height:1.02;text-wrap:balance}
+  .mast h1 .em{color:var(--titleaccent)}
+  .mast .tag{margin:8px 0 0;font-size:16px;color:#cdd7e4;max-width:70ch}
+  .mast .band{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;margin-top:15px;
+    padding-top:13px;border-top:1px solid rgba(255,255,255,.14);font-size:12.5px;color:var(--titlebar-sub)}
+  .mast .band .course{font-family:var(--mono);letter-spacing:.02em}
+  .mast .band b{color:#dfe7f1;font-weight:600}
+
+  /* ---- grid ---- */
+  .grid{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;margin-top:16px}
+  .col{display:flex;flex-direction:column;gap:16px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:16px 18px}
+  .eyebrow{font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;
+    color:var(--accent);font-weight:700}
+  .card h2{margin:5px 0 0;font-size:19px;font-weight:750;letter-spacing:-.01em}
+  .card h2.big{font-size:21px}
+  .lead{color:var(--muted);font-size:14px;margin:9px 0 0;line-height:1.55}
+  .lead b{color:var(--ink);font-weight:650}
+  .subhead{font-size:13px;font-weight:700;margin:14px 0 4px;color:var(--ink)}
+  ul.pts{margin:6px 0 0;padding-left:17px;font-size:13px;color:var(--muted);line-height:1.5}
+  ul.pts li{margin:4px 0}
+  ul.pts li b{color:var(--ink);font-weight:650}
+  .why{margin-top:11px;padding:9px 12px;border-left:3px solid var(--accent);background:var(--accent-soft);
+    border-radius:0 8px 8px 0;font-size:13px;color:var(--ink);line-height:1.5}
+
+  /* ---- legend ---- */
+  .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11px;color:var(--muted);font-family:var(--sans)}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .sw{width:11px;height:11px;border-radius:3px;border:1px solid}
+  .sw.llm{background:var(--accent-soft);border-color:var(--accent)}
+  .sw.tool{background:var(--panel);border-color:var(--muted)}
+  .sw.data{background:var(--teal-soft);border-color:var(--teal)}
+  .sw.guard{background:var(--good-soft);border-color:var(--good)}
+  .sw.io{background:transparent;border-style:dashed;border-color:var(--faint)}
+
+  /* ---- diagrams ---- */
+  .iter{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:15px 17px}
+  .iter .top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .iter h3{margin:4px 0 0;font-size:16px;font-weight:750;letter-spacing:-.01em}
+  .built{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;
+    color:var(--good);border:1px solid var(--good);background:var(--good-soft);padding:2px 7px;border-radius:999px}
+  .flowwrap{overflow-x:auto;margin-top:11px;padding-bottom:2px}
+  .flow{display:flex;flex-wrap:wrap;align-items:center;gap:7px 5px;min-width:min-content}
+  .node{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border-radius:9px;font-size:12px;
+    font-weight:600;border:1px solid var(--line);background:var(--surface);color:var(--ink);white-space:nowrap}
+  .node .k{font-family:var(--mono);font-size:8.5px;letter-spacing:.05em;text-transform:uppercase;opacity:.72;font-weight:700}
+  .node.llm{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-ink)}
+  .node.tool{border-color:var(--muted);background:var(--panel);color:var(--ink)}
+  .node.data{border-color:var(--teal);background:var(--teal-soft);color:var(--teal)}
+  .node.guard{border-color:var(--good);background:var(--good-soft);color:var(--good)}
+  .node.io{border-style:dashed;border-color:var(--faint);color:var(--muted);background:transparent}
+  .arr{color:var(--faint);font-weight:800;font-size:15px;align-self:center;padding:0 1px}
+  .group{display:inline-flex;flex-direction:column;gap:5px;padding:7px;border:1px dashed var(--accent);
+    border-radius:11px;background:color-mix(in srgb,var(--accent-soft) 55%,transparent)}
+  .dnote{margin-top:9px;font-size:11.5px;color:var(--muted);line-height:1.5}
+  .dnote .draw{font-family:var(--mono);font-size:9.5px;letter-spacing:.05em;text-transform:uppercase;
+    color:var(--faint);font-weight:700;margin-right:5px}
+
+  /* ---- summary table ---- */
+  .tablewrap{overflow-x:auto}
+  table{border-collapse:collapse;width:100%;font-size:11.5px;min-width:520px}
+  th,td{text-align:left;padding:8px 9px;border:1px solid var(--line);vertical-align:top;line-height:1.4}
+  thead th{background:var(--panel);font-size:10px;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--muted);font-weight:700}
+  td.it{font-family:var(--mono);font-weight:700;color:var(--accent-ink);text-align:center;width:30px;
+    background:var(--accent-soft)}
+  td b{color:var(--ink);font-weight:650}
+
+  .foot{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:13px;
+    padding:13px 18px;font-size:12.5px;color:var(--muted);line-height:1.55}
+  .foot b{color:var(--ink)}
+  .foot .chip{font-family:var(--mono);font-size:10px;letter-spacing:.05em;text-transform:uppercase;
+    color:var(--good);font-weight:700}
+
+  @media (max-width:900px){
+    .grid{grid-template-columns:1fr}
+    .mast h1{font-size:30px}
+  }
+</style>
+
+<div class="poster">
+
+  <header class="mast">
+    <h1><span class="em">EventLens</span> — did the event move the stock, or was it just the market?</h1>
+    <p class="tag">An agent that runs a real <b style="color:#dfe7f1">event study</b> on public market data and
+      returns a plain-English brief: the abnormal return, a significance test, and honest caveats.</p>
+    <div class="band">
+      <span class="course">CAPSTONE · BUILDING AGENTIC AI APPLICATIONS WITH A PROBLEM-FIRST APPROACH</span>
+      <span><b>Team:</b> Shivam Tewari · Lin Yuhan · Ryan McGibony · Manisha Vyas · Sudhanshu Rai</span>
+    </div>
+  </header>
+
+  <div class="grid">
+
+    <!-- LEFT COLUMN -->
+    <div class="col">
+
+      <section class="card">
+        <div class="eyebrow">Use case</div>
+        <h2 class="big">Was the move about the event — or just the market?</h2>
+        <p class="lead">When a company has an event — earnings, an 8-K, an FDA decision, a Fed move — a
+          non-professional <b>can't tell whether the stock's move was about that event or just the market
+          drifting.</b> A +6% pop can be almost all market; a −2% day can be a strong <i>out</i>performance hidden
+          in a selloff. Separating the two is a solved problem in finance (an <b>event study</b>), but the
+          methodology is a wall. EventLens does it for you and refuses to overclaim.</p>
+        <div class="why"><b>Why Agentic AI fits:</b> the task is inherently multi-step — resolve the event → pick a
+          benchmark &amp; windows → fetch → compute → interpret → explain — a <b>plan-and-act loop with tools and a
+          verification step</b>, not a single prompt.</div>
+        <div class="legend" style="margin-top:13px">
+          <span><i class="sw io"></i>input / output</span>
+          <span><i class="sw llm"></i>LLM / agent</span>
+          <span><i class="sw tool"></i>deterministic tool</span>
+          <span><i class="sw data"></i>data store</span>
+          <span><i class="sw guard"></i>guardrail / eval</span>
+        </div>
+      </section>
+
+      <!-- ITERATION 1 -->
+      <section class="iter">
+        <div class="top">
+          <div><div class="eyebrow">Iteration 1 · Workflow</div>
+            <h3>Deterministic pipeline — the reliable core</h3></div>
+          <span class="built">✓ Built</span>
+        </div>
+        <div class="flowwrap"><div class="flow">
+          <span class="node io"><span class="k">in</span>Ticker + event</span><span class="arr">→</span>
+          <span class="node llm"><span class="k">llm</span>Planner</span><span class="arr">→</span>
+          <span class="node tool"><span class="k">tool</span>Fetch returns</span><span class="arr">→</span>
+          <span class="node tool"><span class="k">code</span>Event study · CAR</span><span class="arr">→</span>
+          <span class="node llm"><span class="k">llm</span>Writer</span><span class="arr">→</span>
+          <span class="node guard"><span class="k">eval</span>Verify</span><span class="arr">→</span>
+          <span class="node io"><span class="k">out</span>Brief</span>
+        </div></div>
+        <p class="dnote"><span class="draw">note</span> The two tools are <b>deterministic math (no LLM)</b>;
+          <b>Verify</b> rejects any number in the brief that doesn't trace to the computed values — the
+          "no invented numbers" guardrail. One benchmark (SPY), cache-first data.</p>
+      </section>
+
+      <!-- ITERATION 2 -->
+      <section class="iter">
+        <div class="top">
+          <div><div class="eyebrow">Iteration 2 · Retrieval + tools + evals</div>
+            <h3>Context-aware — grounded &amp; self-serve</h3></div>
+          <span class="built">✓ EDGAR + evals built</span>
+        </div>
+        <div class="flowwrap"><div class="flow">
+          <span class="node io"><span class="k">in</span>Ticker</span><span class="arr">→</span>
+          <span class="node llm"><span class="k">llm</span>Planner</span><span class="arr">→</span>
+          <span class="node tool"><span class="k">tool ✓</span>EDGAR · resolve event</span><span class="arr">→</span>
+          <span class="node tool"><span class="k">code</span>Event study · CAR</span><span class="arr">→</span>
+          <span class="node io"><span class="k">next</span>Precedent RAG</span><span class="arr">→</span>
+          <span class="node llm"><span class="k">llm</span>Writer</span><span class="arr">→</span>
+          <span class="node guard"><span class="k">eval ✓</span>3-eval layer · Arize</span><span class="arr">→</span>
+          <span class="node io"><span class="k">out</span>Brief</span>
+        </div></div>
+        <p class="dnote"><span class="draw">built</span> <b>EDGAR auto-discovery</b> — give it just a ticker; a
+          <span style="font-family:var(--mono);font-size:11px">resolve</span> node finds the latest earnings 8-K (no date needed) ·
+          a <b>3-check eval layer</b> — faithfulness · caveat-present · no-overclaim, logged to Arize.
+          &nbsp;<span class="draw">next</span> Precedent RAG ("similar filings moved it ~X%") · sector-vs-SPY benchmark.</p>
+      </section>
+
+      <!-- ITERATION 3 -->
+      <section class="iter">
+        <div class="top">
+          <div><div class="eyebrow">Iteration 3 · Autonomous multi-agent + memory</div>
+            <h3>Portfolio-scale — watch my names</h3></div>
+        </div>
+        <div class="flowwrap"><div class="flow">
+          <span class="node io"><span class="k">in</span>Watchlist</span><span class="arr">→</span>
+          <span class="node llm"><span class="k">agent</span>Orchestrator</span><span class="arr">→</span>
+          <span class="group">
+            <span class="node llm"><span class="k">agent</span>Quant</span>
+            <span class="node llm"><span class="k">agent</span>Writer</span>
+            <span class="node llm"><span class="k">agent</span>Critic</span>
+          </span><span class="arr">→</span>
+          <span class="node llm"><span class="k">llm</span>Synthesis</span><span class="arr">→</span>
+          <span class="node io"><span class="k">out</span>Report</span>
+        </div></div>
+        <p class="dnote"><span class="draw">draws on</span>
+          <span class="node tool" style="font-size:11px;padding:4px 8px">Tools · EDGAR · market · news</span>
+          <span class="node data" style="font-size:11px;padding:4px 8px">Memory store</span>
+          <span class="node guard" style="font-size:11px;padding:4px 8px">HITL + critic veto</span>
+          &nbsp; The orchestrator decides <b>which</b> events to study; the Critic refutes overclaims before they ship.</p>
+      </section>
+
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div class="col">
+
+      <section class="card">
+        <div class="eyebrow">System design</div>
+        <h2>Decisions &amp; constraints</h2>
+
+        <div class="subhead">Business constraints</div>
+        <ul class="pts">
+          <li><b>Trust &gt; flash</b> — numbers must be verifiable, not LLM-guessed → LLM reasons, code computes, an eval polices the seam.</li>
+          <li><b>Model selection</b> — <b>gpt-4o-mini</b>: reasoning is light (extract params + write a short brief); the math is deterministic. Cheap, fast, low-latency.</li>
+          <li><b>Data</b> — public market data, <b>cache-first</b> so a live demo can't be broken by a rate-limit. No private data.</li>
+          <li><b>Compliance</b> — <b>association, not causation</b>; never trade advice.</li>
+        </ul>
+
+        <div class="subhead">Iteration 1 — LLM plan/write over a deterministic core</div>
+        <ul class="pts">
+          <li>Fixed graph: <span style="font-family:var(--mono);font-size:11px">plan → fetch → compute → write → verify</span>.</li>
+          <li>Writer may report <b>only</b> numbers the event-study tool produced.</li>
+        </ul>
+
+        <div class="subhead">Iteration 2 — date-free &amp; eval-gated <span style="color:var(--good);font-weight:700">(built)</span></div>
+        <ul class="pts">
+          <li><b>EDGAR</b> resolves the latest earnings 8-K — no date needed; a real plan-and-tool-use step.</li>
+          <li><b>3 deterministic evals</b> (faithfulness · caveat · no-overclaim), Arize-logged; chose code checks over an LLM-judge for zero-cost reproducibility.</li>
+          <li><i>Next:</i> precedent RAG ("has this happened before?") + sector-vs-SPY benchmark.</li>
+        </ul>
+
+        <div class="subhead">Iteration 3 — Autonomous &amp; multi-agent</div>
+        <ul class="pts">
+          <li>Given a watchlist, the orchestrator plans which studies to run; Quant/Writer/<b>Critic</b> agents coordinate.</li>
+          <li>Per-ticker <b>memory</b>; <b>HITL</b> gates portfolio-level claims.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <div class="eyebrow">Per-iteration tradeoffs</div>
+        <h2>Cost · optimizations · guardrails · evals</h2>
+        <div class="tablewrap" style="margin-top:11px">
+          <table>
+            <thead><tr><th>It</th><th>Cost / latency</th><th>Optimizations</th><th>Guardrails</th><th>Eval metrics</th></tr></thead>
+            <tbody>
+              <tr>
+                <td class="it">1</td>
+                <td>2 LLM calls (plan + write) + 1 data fetch</td>
+                <td>cache-first data; math offloaded to <b>code</b>; small model; meta-prompting</td>
+                <td>verify = <b>no invented numbers</b>; association-only caveat enforced</td>
+                <td>CAR vs a known injected shock; <b>faithfulness</b> (every % traceable); significance validity</td>
+              </tr>
+              <tr>
+                <td class="it">2</td>
+                <td>+ 1 EDGAR call (cached); no extra LLM call</td>
+                <td>prefer earnings 8-K; cache EDGAR + prices; deterministic evals (no judge LLM)</td>
+                <td><b>3 evals</b>: faithfulness · caveat-present · no-overclaim, Arize-logged</td>
+                <td>eval pass-rate; catch-rate on a planted bad brief · <i>(RAG retrieval P/R — planned)</i></td>
+              </tr>
+              <tr>
+                <td class="it">3</td>
+                <td>multiple tool calls + multi-agent turns + memory reads</td>
+                <td>ReAct planning; short-term memory; parallel per-event studies; early-stop</td>
+                <td>HITL for portfolio claims; <b>critic-agent veto</b>; confidence gating; no trade advice</td>
+                <td>task success rate; tool-calling accuracy; synthesis quality (LLM-judge); critic catch-rate</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="eyebrow">The differentiator</div>
+        <h2>Trust, not flash</h2>
+        <p class="lead">Most "AI + markets" demos <b>summarize news</b>. EventLens does <b>real econometrics</b> — a
+          market-model CAR with a significance test — and the writer LLM is <b>forbidden from reporting any number
+          the math didn't produce</b>, enforced by the verify node. <b>LLM reasons · verified code computes · evals
+          police the seam.</b></p>
+      </section>
+
+    </div>
+  </div>
+
+  <footer class="foot">
+    <span class="chip">✓ Built &amp; runnable: Iterations 1 + 2</span> &nbsp; LangGraph · OpenAI planner/writer ·
+    Arize tracing · cache-first data · deterministic event-study core · EDGAR auto-discovery · 3-check eval layer.
+    <b>Demo:</b> type just a ticker → the agent finds the latest 8-K →
+    <span style="font-family:var(--mono);font-size:11px">plan→resolve→fetch→compute→write→verify</span>
+    → read the brief + 3 green eval badges → force a bad brief and watch all three flag.
+  </footer>
+
+</div>
+
+</body>
+</html>

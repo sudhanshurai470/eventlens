@@ -1,0 +1,15 @@
+# Secrets — NEVER commit
+.env
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# OS
+.DS_Store
+
+# (EDGAR ticker/submission cache is public + regenerable; kept so demos run offline.
+#  Uncomment to slim the repo:)
+# cache/edgar/
